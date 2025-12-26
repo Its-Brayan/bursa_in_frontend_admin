@@ -1,11 +1,20 @@
-<script setup></script>
+<script setup>
+  import MenuComponent from './Components/MenuComponent.vue';
+  import { RouterView,useRoute,useRouter } from 'vue-router';
+
+const route = useRoute();
+
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <v-app>
+    <v-layout>
+      <MenuComponent/>
+         <v-main>
+          <RouterView/>
+         </v-main>
+    </v-layout>
+  </v-app>
 </template>
 
 <style scoped></style>
