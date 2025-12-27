@@ -14,7 +14,7 @@
                 label="search"
                 class="pt-1"
                 ></v-text-field>
-                <v-btn color="primary" @click="openDialog" class="ma-2 text-capitalize" dark prepend-icon="mdi-plus">
+                <v-btn color="primary" @click="openDialog()" class="ma-2 text-capitalize" dark prepend-icon="mdi-plus">
                   Add Bursary
                 </v-btn>
                
@@ -36,10 +36,12 @@
                     label="Bursary Name"
                     variant="outlined"
                     density="compact"
+                    v-model="form.title"
                     required></v-text-field>
                     <v-text-field 
                     label="Amount"
                     variant="outlined"
+                    v-model = "form.amount"
                     density="compact"
                     required>
                     </v-text-field>
@@ -47,28 +49,29 @@
                     :items="['Degree','Diploma','Certificate']"
                     label = "Level of Study"
                     variant = "outlined"
+                    v-model="form.level_of_study"
                     density = "compact"
                     required></v-select>
-                    <v-text-field
+                    <!-- <v-text-field
                     label="Required Age"
                     variant = "outlined"
                     density = "compact"
-                    required></v-text-field>
+                    required></v-text-field> -->
                       <v-text-field
                       label="Application Deadline"
                       variant="outlined"
                       density ="compact"
                       type="date"
                       class="no-native-icon"
-                      v-model="deadline"
+                      v-model="form.application_deadline"
                       required></v-text-field>
-                      <v-text-field
+                      <!-- <v-text-field
                       label = "Fund Limit"
                       variant = "outlined"
                       density = "compact"
-                      required></v-text-field>
-                      <v-btn color = "primary" class = "text-capitalize" width="100vw" dark>
-                        Create Bursary
+                      required></v-text-field> -->
+                      <v-btn :text="isEditing ? 'Update Bursary' : 'Create Bursary'" color = "primary" class = "text-capitalize" width="100vw" dark @click="createbursary">
+                
                       </v-btn>
                     
                 </v-form>
@@ -84,144 +87,120 @@
     :search="search"
     item-value="name"
     @update:options="loadItems"
-  ></v-data-table-server>
+  >
+  <template v-slot:item.actions="{item}">
+  <v-icon size="small" class="pr-4" @click="openDialog(item)">mdi-pencil</v-icon>
+  <v-icon size="small" @click="deletebursary(item.id)">mdi-trash-can-outline</v-icon>
+  </template>
+</v-data-table-server>
 
         </v-container>
 </template>
 <script setup>
   import { ref } from 'vue'
+  import axiosInst from '@/Services/api'
+
  const dialog = ref(false)
- function openDialog(){
+ const isEditing = ref(false)
+ const bursaryId = ref(null)
+
+ function openDialog(item){
     dialog.value = true
+    if(item){
+        isEditing.value = true
+        bursaryId.value = item.id
+        form.value ={
+            title:item.title,
+            amount:item.amount,
+            level_of_study:item.level_of_study,
+            application_deadline:item.application_deadline,
+        }
+    }
+    else{
+        isEditing.value = false
+        form.value = {
+            title:'',
+            amount:'',
+            level_of_study:'',
+            application_deadline:''
+        }
+    }
+    
  }
-  const desserts = [
-    {
-      name: 'Frozen Yogurt',
-      calories: 159,
-      fat: 6,
-      carbs: 24,
-      protein: 4,
-      iron: '1',
-    },
-    {
-      name: 'Jelly bean',
-      calories: 375,
-      fat: 0,
-      carbs: 94,
-      protein: 0,
-      iron: '0',
-    },
-    {
-      name: 'KitKat',
-      calories: 518,
-      fat: 26,
-      carbs: 65,
-      protein: 7,
-      iron: '6',
-    },
-    {
-      name: 'Eclair',
-      calories: 262,
-      fat: 16,
-      carbs: 23,
-      protein: 6,
-      iron: '7',
-    },
-    {
-      name: 'Gingerbread',
-      calories: 356,
-      fat: 16,
-      carbs: 49,
-      protein: 3.9,
-      iron: '16',
-    },
-    {
-      name: 'Ice cream sandwich',
-      calories: 237,
-      fat: 9,
-      carbs: 37,
-      protein: 4.3,
-      iron: '1',
-    },
-    {
-      name: 'Lollipop',
-      calories: 392,
-      fat: 0.2,
-      carbs: 98,
-      protein: 0,
-      iron: '2',
-    },
-    {
-      name: 'Cupcake',
-      calories: 305,
-      fat: 3.7,
-      carbs: 67,
-      protein: 4.3,
-      iron: '8',
-    },
-    {
-      name: 'Honeycomb',
-      calories: 408,
-      fat: 3.2,
-      carbs: 87,
-      protein: 6.5,
-      iron: '45',
-    },
-    {
-      name: 'Donut',
-      calories: 452,
-      fat: 25,
-      carbs: 51,
-      protein: 4.9,
-      iron: '22',
-    },
-  ]
-  const FakeAPI = {
-    async fetch ({ page, itemsPerPage, sortBy }) {
-      return new Promise(resolve => {
-        setTimeout(() => {
-          const start = (page - 1) * itemsPerPage
-          const end = start + itemsPerPage
-          const items = desserts.slice()
-          if (sortBy.length) {
-            const sortKey = sortBy[0].key
-            const sortOrder = sortBy[0].order
-            items.sort((a, b) => {
-              const aValue = a[sortKey]
-              const bValue = b[sortKey]
-              return sortOrder === 'desc' ? bValue - aValue : aValue - bValue
-            })
-          }
-          const paginated = items.slice(start, end === -1 ? undefined : end)
-          resolve({ items: paginated, total: items.length })
-        }, 500)
-      })
-    },
-  }
+  
   const itemsPerPage = ref(5)
   const headers = ref([
-    {
-      title: 'Dessert (100g serving)',
-      align: 'start',
-      sortable: false,
-      key: 'name',
-    },
-    { title: 'Calories', key: 'calories', align: 'end' },
-    { title: 'Fat (g)', key: 'fat', align: 'end' },
-    { title: 'Carbs (g)', key: 'carbs', align: 'end' },
-    { title: 'Protein (g)', key: 'protein', align: 'end' },
-    { title: 'Iron (%)', key: 'iron', align: 'end' },
+   
+    { title: 'Title', key: 'title', align: 'start' },
+    { title: 'Amount', key: 'amount', align: 'end' },
+    { title: 'Level Of Study', key: 'level_of_study', align: 'end' },
+    { title: 'Application Deadline', key: 'application_deadline', align: 'end' },
+    { title: 'Action', key: 'actions', align: 'end' },
   ])
   const search = ref('')
   const serverItems = ref([])
   const loading = ref(true)
   const totalItems = ref(0)
-  function loadItems ({ page, itemsPerPage, sortBy }) {
+
+  async function loadItems ({ page, itemsPerPage, sortBy }) {
     loading.value = true
-    FakeAPI.fetch({ page, itemsPerPage, sortBy }).then(({ items, total }) => {
-      serverItems.value = items
-      totalItems.value = total
-      loading.value = false
+   await axiosInst.get('programs/createbursary/',{
+    params:{
+        page:page,
+        itemsPerPage:itemsPerPage,
+        search:search.value,
+    }
+   }).then(response =>{
+    serverItems.value = response.data
+    totalItems.value = response.data.count
+    loading.value = false
+   }
+    
+   ).catch(error =>{
+    console.error("Error fetching bursaries:",error)
+    loading.value = false
+   })
+  }
+  let form = ref({
+    title:'',
+    amount:'',
+    level_of_study:'',
+    application_deadline:'',
+
+  })
+  async function createbursary(){
+    const formdata = {
+        ...form.value
+    }
+    if(!isEditing.value){
+await axiosInst.post('programs/createbursary/',formdata)
+    .then(response =>{
+        console.log("Bursary created successfully:",response.data)
+        loadItems({page:1,itemsPerPage:itemsPerPage.value})
+    }).catch(error =>{
+        console.error("Error creating bursary",error)
+    })
+    }
+    else{
+        //update bursary logic here
+        await axiosInst.put(`programs/bursarydetail/${bursaryId.value}/`,formdata)
+        .then(response =>{
+            console.log("Bursary updated successfully:",response.data)
+            loadItems({page:1,itemsPerPage:itemsPerPage.value})
+        }).catch(error=>{
+            console.error("Error updating bursary",error)
+        })
+    }
+    
+  }
+  function deletebursary(id){
+    axiosInst.delete(`programs/bursarydetail/${id}/`)
+    .then(response =>{
+        console.log("Bursary deleted successfully:",response.data)
+        loadItems({page:1,itemsPerPage:itemsPerPage.value})
+
+    }).catch(error =>{
+        console.error("Error deleting bursary",error)
     })
   }
 </script>
