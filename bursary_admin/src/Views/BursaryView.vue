@@ -151,7 +151,7 @@
         search:search.value,
     }
    }).then(response =>{
-    serverItems.value = response.data
+    serverItems.value = response.data.results
     totalItems.value = response.data.count
     loading.value = false
    }
@@ -186,6 +186,7 @@ await axiosInst.post('programs/createbursary/',formdata)
         await axiosInst.put(`programs/bursarydetail/${bursaryId.value}/`,formdata)
         .then(response =>{
             console.log("Bursary updated successfully:",response.data)
+            dialog.value = false
             loadItems({page:1,itemsPerPage:itemsPerPage.value})
         }).catch(error=>{
             console.error("Error updating bursary",error)
