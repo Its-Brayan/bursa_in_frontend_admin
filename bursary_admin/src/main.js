@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-
+import DayJsAdapter from '@date-io/dayjs'
 // Vuetify
 import 'vuetify/styles'
 import { createVuetify } from 'vuetify'
@@ -12,6 +12,9 @@ import router from './router'
 
 const app = createApp(App)
 const vuetify = createVuetify({
+  date:{
+    adapter:DayJsAdapter,
+  },
   components,
   directives,
 })
