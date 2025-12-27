@@ -2,7 +2,7 @@
   <v-card>
     <v-layout>
       <v-navigation-drawer
-       class="bg-blue-accent-4"
+       class="bg-grey-lighten-4"
         location="left"
         permanent
       >
