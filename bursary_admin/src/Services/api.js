@@ -4,6 +4,45 @@ const axiosInst = axios.create({
     headers:{
         'Content-Type':'application/json',
 
+
     }
 });
+axiosInst.interceptors.request.use(
+    (config) =>{
+
+        const token = localStorage.getItem('access')
+        if(token){
+            config.headers.Authorization = `Bearer ${token}`
+        }
+        return config
+    },
+    (error) =>{
+        return Promise.reject(error)
+    }
+)
+axiosInst.interceptors.request.use(
+    (response) => response,
+    async(error)=>{
+        if(error.response?.status===401){
+            const resfreshToken = localStorage.getItem('refresh')
+            if(resfreshToken){
+                try{
+                    response = await axiosInst.post(`http://0.0.0.0:8000/api/v1/users/login/refresh/`,{
+                        refresh:resfreshToken
+                    })
+                   const newAccessToken = response.data.access
+                   localStorage.setItem('access',newAccessToken)
+                   error.config.headers.Authorization = `Bearer ${newAccessToken}`
+                   return axios.request(error.config)
+
+
+                }catch(refresherror){
+                    localStorage.clear()
+                    window.location.href="/login"
+                }
+            }
+        }
+        return Promise.reject(error)
+    }
+)
 export default axiosInst;
