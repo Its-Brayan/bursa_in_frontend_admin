@@ -56,6 +56,12 @@ const router = createRouter({
     component : () => import('@/Views/SettingsView.vue')
   },
   {
+    path:'/details/:id',
+    name:'StudentDetails',
+    component :() => import('@/Views/StudentDetails.vue'),
+    props:true,
+  },
+  {
     path:'/:pathMatch(.*)*',
     name:'not-found',
     redirect:(to) => {
