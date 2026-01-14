@@ -24,8 +24,8 @@
     item-value="name"
     @update:options="loadItems"
   >
-  <template v-slot:item.actions="{items}">
-    <v-btn class="bg-primary text-capitalize" size="small">View More</v-btn>
+  <template v-slot:item.actions="{item}">
+    <v-icon-btn @click="view_student(item.user_id)" class="cursor-pointer"><v-icon size="small">mdi-eye-outline</v-icon></v-icon-btn>
     </template>
 </v-data-table-server>
     </v-container>
@@ -34,8 +34,12 @@
     <script setup>
   import { ref } from 'vue'
   import axiosInst from '@/Services/api'
+  import { useRouter } from 'vue-router'
+   const router = useRouter()
 
-  
+   function move_to_details(){
+    router.push('/details');
+   }
   const headers = ref([
     { title: 'Full Name', key: 'full_name', align: 'start' },
     { title: 'Registration Number', key: 'registration_number', align: 'end' },
@@ -68,5 +72,8 @@
       loading.value = false
      })
      
+  }
+  function view_student(item){
+    router.push({name:'StudentDetails',params:{id: item.id}})
   }
 </script>
