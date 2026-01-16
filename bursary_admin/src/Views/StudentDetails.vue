@@ -284,17 +284,17 @@
 
       onMounted(async () =>{
          try{
-            const {data: general_data} = await axiosInst.get(`applications/get/student-personal-details/${route.params.id}/`)
+            const {data: general_data} = await axiosInst.get(`applications/get/student-full-details/${route.params.id}/`)
             student_general.value = general_data
-            const {data: education_data} = await axiosInst.get(`applications/get/education-details/${route.params.id}/`)
-            student_education.value = education_data
-            const {data: family_data} = await axiosInst.get(`applications/get/family-details/${route.params.id}/`)
-            student_family.value = family_data
-            const {data: document_data} = await axiosInst.get(`applications/get/document-uploads/${route.params.id}/`)
-            student_document.value = document_data
+            // const {data: education_data} = await axiosInst.get(`applications/get/education-details/${route.params.id}/`)
+            // student_education.value = education_data
+            // const {data: family_data} = await axiosInst.get(`applications/get/family-details/${route.params.id}/`)
+            // student_family.value = family_data
+            // const {data: document_data} = await axiosInst.get(`applications/get/document-uploads/${route.params.id}/`)
+            // student_document.value = document_data
 
          }catch(err){
-            console.error("Failed to load student",err)
+            console.error("Failed to load student!",err)
          }
       }
       )

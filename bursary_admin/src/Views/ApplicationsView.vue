@@ -25,7 +25,7 @@
     @update:options="loadItems"
   >
   <template v-slot:item.actions="{item}">
-    <v-icon-btn @click="view_student(item.user_id)" class="cursor-pointer"><v-icon size="small">mdi-eye-outline</v-icon></v-icon-btn>
+    <v-icon-btn @click="view_student(item.id)" class="cursor-pointer"><v-icon size="small">mdi-eye-outline</v-icon></v-icon-btn>
     </template>
 </v-data-table-server>
     </v-container>
@@ -74,6 +74,6 @@
      
   }
   function view_student(item){
-    router.push({name:'StudentDetails',params:{id: item.id}})
+    router.push({name:'StudentDetails',params:{id: item}})
   }
 </script>
