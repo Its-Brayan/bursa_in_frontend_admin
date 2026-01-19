@@ -36,8 +36,8 @@
             </v-card-item>
             <v-card-text>
                 <v-row dense justify="space-around">
-                    <v-col cols="4">
-                        <v-img></v-img>
+                    <v-col cols="2">
+                        <v-img :src="student_general.document_uploads?.id_document" height="110" class="rounded" cover></v-img>
                     </v-col>
                     <v-col cols="8">
                       <v-row dense class="font-weight-bold">
@@ -63,22 +63,22 @@
                       </v-row>
                       <v-row dense>
                         <v-col>
-                           <p>{{ student_general.data?.full_name || '_' }}</p>
+                           <p>{{ student_general.personal_details?.full_name || '_' }}</p>
                         </v-col>
                         <v-col>
-                           <p>{{ student_general.data?.student_gender || '_'}}</p>
+                           <p>{{ student_general.personal_details?.student_gender || '_'}}</p>
                         </v-col>
                         <v-col>
-                           <p>{{ student_general.data?.national_id_number || '_' }}</p>
+                           <p>{{ student_general.personal_details?.national_id_number || '_' }}</p>
                         </v-col>
                         <v-col>
-                           <p>{{ student_general.data?.county  || '_'}}</p>
+                           <p>{{ student_general.personal_details?.county  || '_'}}</p>
                            </v-col>
                            <v-col>
-                              <p>{{ student_general.data?.constituency || '_'}}</p>
+                              <p>{{ student_general.personal_details?.constituency || '_'}}</p>
                            </v-col>
                            <v-col>
-                              <p>{{ student_general.data?.ward || '_' }}</p>
+                              <p>{{ student_general.personal_details?.ward || '_' }}</p>
                            </v-col>
                       </v-row>
                      </v-col>
@@ -93,9 +93,13 @@
             </v-card-item>
             <v-card-text>
                 <v-row dense justify="space-around">
-                    <v-col cols="4">
-                        <v-img></v-img>
+                    <v-col cols="2">
+                    
+                        <v-img :src="student_general.document_uploads?.school_id"height="110" class="rounded" cover></v-img>
+                       
+                    
                     </v-col>
+                  
                     <v-col cols="8">
                       <v-row dense class="font-weight-bold">
                         <v-col>
@@ -125,28 +129,28 @@
                       </v-row>
                       <v-row dense>
                         <v-col>
-                           <p>{{ student_education.data?.name_of_institution || '_'}}</p>
+                           <p>{{ student_general.education_details?.name_of_institution || '_'}}</p>
                         </v-col>
                         <v-col>
-                           <p>{{ student_general.data?.course_of_study || '_' }}</p>
+                           <p>{{ student_general.personal_details?.course_of_study || '_' }}</p>
                         </v-col>
                         <v-col>
-                           <p>{{ student_education.data?.course_level || '_' }}</p>
+                           <p>{{ student_general.education_details?.course_level || '_' }}</p>
                            </v-col>
                            <v-col>
-                           <p>{{ student_general.data?.registration_number || '_' }}</p>
+                           <p>{{ student_general.personal_details?.registration_number || '_' }}</p>
                            </v-col>
                            <v-col>
-                              <p>{{ student_education.data?.year_of_study || '_' }}</p>
+                              <p>{{ student_general.education_details?.year_of_study || '_' }}</p>
                            </v-col>
                            <v-col>
-                              <p>{{ student_education.data?.year_of_completion || '_' }}</p>
+                              <p>{{ student_general.education_details?.year_of_completion || '_' }}</p>
                            </v-col>
                             <v-col>
-                              <p>{{ student_education.data?.institution_postal_address || '_'}}</p>
+                              <p>{{ student_general.education_details?.institution_postal_address || '_'}}</p>
                            </v-col>
                            <v-col>
-                              <p>{{ student_education.data?.institution_tel_number || '_' }}</p>
+                              <p>{{ student_general.education_details?.institution_tel_number || '_' }}</p>
                            </v-col>
                       </v-row>
                      </v-col>
@@ -183,22 +187,22 @@
                       </v-row>
                       <v-row dense>
                         <v-col>
-                           <p>{{ student_family.data?.fathers_name  || '_'}}</p>
+                           <p>{{ student_general.family_details?.fathers_name  || '_'}}</p>
                         </v-col>
                         <v-col>
-                           <p>{{ student_family.data?.fathers_occupation ||  '_' }}</p>
+                           <p>{{ student_general.family_details?.fathers_occupation ||  '_' }}</p>
                         </v-col>
                         <v-col>
-                           <p>{{ student_family.data?.mothers_name || '_'}}</p>
+                           <p>{{ student_general.family_details?.mothers_name || '_'}}</p>
                            </v-col>
                            <v-col>
-                           <p>{{ student_family.data?.mothers_occupation || '_' }}</p>
+                           <p>{{ student_general.family_details?.mothers_occupation || '_' }}</p>
                            </v-col>
                            <v-col>
-                              <p>{{ student_family.data?.parents_alive  || '_'}}</p>
+                              <p>{{ student_general.family_details?.parents_alive  || '_'}}</p>
                            </v-col>
                            <v-col>
-                              <p>{{ student_family.data?.paying_fees  || '_'}}</p>
+                              <p>{{ student_general.family_details?.paying_fees  || '_'}}</p>
                            </v-col>
                       </v-row>
                       <v-row dense class="font-weight-bold">
@@ -223,22 +227,22 @@
                       </v-row>
                       <v-row dense>
                         <v-col>
-                           <p>{{ student_family.data?.number_of_siblings || '_' }}</p>
+                           <p>{{ student_general.family_details?.number_of_siblings || '_' }}</p>
                         </v-col>
                           <v-col>
-                           <p>{{ student_family.data?.number_of_siblings_working || '_' }}</p>
+                           <p>{{ student_general.family_details?.number_of_siblings_working || '_' }}</p>
                         </v-col>
                           <v-col>
-                           <p>{{ student_family.data?.number_of_siblings_in_business || '_'}}</p>
+                           <p>{{ student_general.family_details?.number_of_siblings_in_business || '_'}}</p>
                         </v-col>
                           <v-col>
-                           <p>{{ student_family.data?.number_of_siblings_in_college || '_'}}</p>
+                           <p>{{ student_general.family_details?.number_of_siblings_in_college || '_'}}</p>
                         </v-col>
                           <v-col>
-                           <p>{{ student_family.data?.number_of_siblings_in_highschool || '_' }}</p>
+                           <p>{{ student_general.family_details?.number_of_siblings_in_highschool || '_' }}</p>
                         </v-col>
                           <v-col>
-                           <p>{{ student_family.data?.annual_family_income || '_'}}</p>
+                           <p>{{ student_general.family_details?.annual_family_income || '_'}}</p>
                         </v-col> 
                       </v-row>
                       <v-row dense class="font-weight-bold">
@@ -254,13 +258,13 @@
                       </v-row>
                          <v-row dense>
                            <v-col cols="2">
-                              <p>{{ student_family.data?.source_of_income || '_' }}</p>
+                              <p>{{ student_general.family_details?.source_of_income || '_' }}</p>
                            </v-col>
                              <v-col cols="2">
-                              <p>{{ student_family.data?.other_income_sources || '_'}}</p>
+                              <p>{{ student_general.family_details?.other_income_sources || '_'}}</p>
                            </v-col>
                             <v-col cols="2">
-                              <p>{{ student_family.data?.amount_spent_on_fees || '_' }}</p>
+                              <p>{{ student_general.family_details?.amount_spent_on_fees || '_' }}</p>
                            </v-col>
                       </v-row>
              

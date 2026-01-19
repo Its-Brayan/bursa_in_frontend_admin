@@ -25,7 +25,7 @@
     @update:options="loadItems"
   >
   <template v-slot:item.actions="{item}">
-    <v-icon-btn @click="view_student(item.id)" class="cursor-pointer"><v-icon size="small">mdi-eye-outline</v-icon></v-icon-btn>
+    <v-icon-btn @click="view_student(item)" class="cursor-pointer"><v-icon size="small">mdi-eye-outline</v-icon></v-icon-btn>
     </template>
 </v-data-table-server>
     </v-container>
@@ -41,6 +41,7 @@
     router.push('/details');
    }
   const headers = ref([
+    {title: 'ID', key: 'user', align: 'start' },
     { title: 'Full Name', key: 'full_name', align: 'start' },
     { title: 'Registration Number', key: 'registration_number', align: 'end' },
     { title: 'National ID', key: 'national_id_number', align: 'end' },
@@ -74,6 +75,6 @@
      
   }
   function view_student(item){
-    router.push({name:'StudentDetails',params:{id: item}})
+    router.push({name:'StudentDetails',params:{id: item.user}})
   }
 </script>
