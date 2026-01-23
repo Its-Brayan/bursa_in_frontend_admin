@@ -309,27 +309,7 @@
                          <v-card-action>
                            <v-row class="d-flex" justify="space-around">
                               <v-col>
-                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.student_transcript">View</v-btn>
-                              </v-col>
-                               <v-col>
-                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize"  download>Download</v-btn>
-                              </v-col>
-                           </v-row>
-                        </v-card-action>
-                     </v-card>
-                  </v-col>
-                    <v-col>
-                     <v-card>
-                        <v-card-title>
-                        <v-card-title>Transcript</v-card-title>
-                        </v-card-title>
-                        <v-card-text class="pa-4">
-                           <v-img height="120" cover :src="student_general.document_uploads?.student_transcript"></v-img>
-                        </v-card-text>
-                         <v-card-action>
-                           <v-row class="d-flex" justify="space-around">
-                              <v-col>
-                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.student_transcript">View</v-btn>
+                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.admission_letter">View</v-btn>
                               </v-col>
                                <v-col>
                               <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize"  download>Download</v-btn>
@@ -349,7 +329,7 @@
                          <v-card-action>
                            <v-row class="d-flex" justify="space-around">
                               <v-col>
-                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.student_transcript">View</v-btn>
+                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.fee_structure">View</v-btn>
                               </v-col>
                                <v-col>
                               <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize"  download>Download</v-btn>
@@ -369,10 +349,12 @@
                          <v-card-action>
                            <v-row class="d-flex" justify="space-around">
                               <v-col>
-                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.student_transcript">View</v-btn>
+                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.approval_letter">View</v-btn>
                               </v-col>
                                <v-col>
-                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize"  download>Download</v-btn>
+                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.approval_letter" download>
+                                 <!-- <a :href="student_general.document_uploads?.approval_letter" download></a> -->
+                                 Download</v-btn>
                               </v-col>
                            </v-row>
                         </v-card-action>

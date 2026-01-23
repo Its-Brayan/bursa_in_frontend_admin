@@ -3,6 +3,7 @@
   import MenuComponent from './Components/MenuComponent.vue';
   import { RouterView,useRoute,useRouter } from 'vue-router';
 import { Toaster, toast } from 'vue-sonner'
+import 'vue-sonner/style.css'
 const route = useRoute();
 const router = useRouter();
 const routeready = ref(false);
