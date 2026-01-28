@@ -23,7 +23,6 @@
           <v-list-item prepend-icon="mdi-account-group-outline" class="text-subtitle-2" title="Applications" value="Applicants" to ="/applications"></v-list-item>
          <v-list-item prepend-icon ="mdi-cash" title="Payments" class = "text-subtitle-2" value ="Payments" to = "/payments"></v-list-item>
          <v-divider></v-divider>
-         <v-list-item prepend-icon ="mdi-chart-box-outline" title = "Reports" class = "text-subtitle-2" value = "Reports" to="/reports"></v-list-item>
          <v-list-item prepend-icon ="mdi-cog-outline" title = "Settings" class="text-subtitle-2" value = "Settings" to = "/settings"></v-list-item>
         </v-list>
       </v-navigation-drawer>
