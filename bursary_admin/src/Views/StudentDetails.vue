@@ -1,9 +1,8 @@
 <template>
     <v-container>
         <div class="d-flex justify-start pl-4">
-            <p class="text-h5 text-capitalize font-weight-bold">Individual Scholarship for Kowalska, Ann</p>
+            <p class="text-h5 text-capitalize font-weight-bold">Individual Scholarship for {{ student_general.full_name }}</p>
         </div>
-          <v-btn variant="text" density="compact" rounded="pill" class="text-capitalize bg-amber-lighten-4 text-brown-darken-1 text-body-2">Under Review</v-btn>
           <v-container>
           <v-row dense no-gutters class="text-grey">
             <v-col>
@@ -15,17 +14,41 @@
             <v-col>
                 Deadline
             </v-col>
+            <v-col>Status</v-col>
+            <v-col>
+               Approve Application 
+            </v-col>
+            <v-col>
+               Reject Application
+            </v-col>
           </v-row>
-          <v-row no-gutters dense>
+          <v-row v-for="(bursary,index) in student_general.bursary_applications" :key="index"    dense>
             <v-col>
-                Foundation Scholarship
+            <p> {{bursary.bursary_name || '_'}}</p>
             </v-col>
             <v-col>
-                Ksh 7000
+             {{bursary.bursary_amount || '_'}}
             </v-col>
             <v-col>
-                Dec 15,2021
+               {{ bursary.bursary_deadline || '_' }}
             </v-col>
+            <v-col>
+                <v-chip size="small" density="comfortable" variant="outlined" :color="
+    bursary.status_choices === 'Pending'
+      ? 'orange'
+      : bursary.status_choices === 'Approved'
+      ? 'green'
+      : 'red'
+  " class="text-white" > {{bursary.status_choices || '_'}}</v-chip>
+            </v-col>
+               <v-col>
+               <v-btn variant="outlined" density="compact" class="text-capitalize" color="primary" @click="approve_or_reject(bursary.id,'Approved')">Approve</v-btn>
+               </v-col>
+                <v-col>
+               <v-btn variant="outlined" density="compact" class="text-capitalize" color="red" @click="approve_or_reject(bursary.id,'Rejected')">Reject</v-btn>
+               </v-col>
+         
+            
           </v-row>
           </v-container>
           <v-card>
@@ -378,7 +401,22 @@
       const student_education =ref({})
       const student_family = ref({})
       const student_document = ref({})
+   
+    function approve_or_reject(bursaryId,new_status){
+      axiosInst.patch(`applications/change_application_status/${bursaryId}/`,{
+         'status':new_status
+        }).then(response =>{
+         console.log("Status changed succcessfully",response.data)
+         const bursary = student_general.value.bursary_applications.find(b => b.id === bursaryId)
+         if(bursary){
+            bursary.status_choices = new_status
+         }
+        }).catch(err => {
+         console.error("Failed to change status", err)
+        })
 
+
+    }
       onMounted(async () =>{
          try{
             const {data: general_data} = await axiosInst.get(`applications/get/student-full-details/${route.params.id}/`)
