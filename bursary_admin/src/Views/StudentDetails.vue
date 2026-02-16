@@ -24,13 +24,13 @@
           </v-row>
           <v-row v-for="(bursary,index) in student_general.bursary_applications" :key="index"    dense>
             <v-col>
-            <p> {{bursary.bursary_name || '_'}}</p>
+            <p class="text-body-2"> {{bursary.bursary_name || '_'}}</p>
             </v-col>
             <v-col>
-             {{bursary.bursary_amount || '_'}}
+             <p class="text-body-2">{{bursary.bursary_amount || '_'}}</p>
             </v-col>
             <v-col>
-               {{ bursary.bursary_deadline || '_' }}
+               <p class="text-body-2">{{ bursary.bursary_deadline || '_' }}</p>
             </v-col>
             <v-col>
                 <v-chip size="small" density="comfortable" variant="outlined" :color="
@@ -42,10 +42,10 @@
   " class="text-white" > {{bursary.status_choices || '_'}}</v-chip>
             </v-col>
                <v-col>
-               <v-btn variant="outlined" density="compact" class="text-capitalize" color="primary" @click="approve_or_reject(bursary.id,'Approved')">Approve</v-btn>
+               <v-btn variant="outlined" density="compact" class="text-button" color="primary" @click="approve_or_reject(bursary.id,'Approved')">Approve</v-btn>
                </v-col>
                 <v-col>
-               <v-btn variant="outlined" density="compact" class="text-capitalize" color="red" @click="approve_or_reject(bursary.id,'Rejected')">Reject</v-btn>
+               <v-btn variant="outlined" density="compact" class="text-button" color="red" @click="approve_or_reject(bursary.id,'Rejected')">Reject</v-btn>
                </v-col>
          
             
