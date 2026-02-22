@@ -5,7 +5,7 @@
     <p class="text-h5 font-weight-bold">Payments</p>
     </v-col>
       <v-col cols="auto" class="d-flex justify-end">
-      <v-text-field variant="outlined" density="compact" append-inner-icon="mdi-magnify" width="250" label="Search" ></v-text-field>
+      <v-text-field variant="outlined" density="compact" append-inner-icon="mdi-magnify" width="250" label="Search" v-model="search" ></v-text-field>
       </v-col>
     </v-row>
     <v-data-table-server
@@ -17,7 +17,12 @@
     :search="search"
     item-value="name"
     @update:options="loadItems"
-  ></v-data-table-server>
+  >
+    <template v-slot:item.bursary_status="{item}">
+    <v-chip color="green" size="small" variant="outlined" density="comfortable">{{ item.bursary_status }}</v-chip>
+  </template>
+</v-data-table-server>
+
     </v-container> 
 </template>
 <script setup>
@@ -30,12 +35,12 @@ import axiosInst from '@/Services/api'
       title: 'National ID',
       align: 'start',
       sortable: false,
-      key: 'personal_details.national_id_number',
+      key: 'national_id_number',
     },
-    { title: 'Name', key: 'personal_details.full_name', align: 'end' },
-    { title: 'Bursary Applied', key: 'bursary_applications', align: 'end' },
-    { title: 'Status', key: 'carbs', align: 'end' },
-    { title: 'Amount', key: 'protein', align: 'end' },
+    { title: 'Name', key: 'student_name', align: 'end' },
+    { title: 'Bursary Applied', key:'bursary_title', align: 'end' },
+    { title: 'Status', key: 'bursary_status', align: 'end' },
+    { title: 'Amount', key: 'bursary_amount', align: 'end' },
   ])
   const search = ref('')
   const serverItems = ref([])

@@ -50,7 +50,7 @@
                 localStorage.setItem('user',JSON.stringify(response.data))
                 store.updateIsLoggedInToTrue();
                 router.push('/dashboard') 
-                toast.success(`Welcome Back ${userdata.full_name}`)
+                toast.success(`Welcome Back Brayan!`)
             }
         }).catch(error =>{
             console.error("login failed",error)

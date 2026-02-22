@@ -89,8 +89,11 @@
     @update:options="loadItems"
   >
   <template v-slot:item.actions="{item}">
-  <v-icon size="small" class="pr-4" @click="openDialog(item)">mdi-pencil</v-icon>
+  <v-icon size="small" class="pr-4" @click="openDialog(item)" color="primary">mdi-pencil</v-icon>
   <v-icon size="small" @click="deletebursary(item.id)">mdi-trash-can-outline</v-icon>
+  </template>
+  <template v-slot:item.amount="{item}">
+    <span class="text-primary font-weight-bold">Ksh {{ item.amount }}</span>
   </template>
 </v-data-table-server>
 
@@ -132,7 +135,7 @@
   const headers = ref([
    
     { title: 'Title', key: 'title', align: 'start' },
-    { title: 'Amount', key: 'amount', align: 'end' },
+    { title: 'Amount', key: 'amount', align: 'end',color:'primary' },
     { title: 'Level Of Study', key: 'level_of_study', align: 'end' },
     { title: 'Application Deadline', key: 'application_deadline', align: 'end' },
     { title: 'Action', key: 'actions', align: 'end' },
