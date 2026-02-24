@@ -42,10 +42,10 @@
   " class="text-white" > {{bursary.status_choices || '_'}}</v-chip>
             </v-col>
                <v-col>
-               <v-btn variant="outlined" density="compact" class="text-button" color="primary" @click="approve_or_reject(bursary.id,'Approved')">Approve</v-btn>
+               <v-btn variant="outlined" density="compact" class="text-button" color="primary" @click="openApproveDialog(bursary.id)">Approve</v-btn>
                </v-col>
                 <v-col>
-               <v-btn variant="outlined" density="compact" class="text-button" color="red" @click="approve_or_reject(bursary.id,'Rejected')">Reject</v-btn>
+               <v-btn variant="outlined" density="compact" class="text-button" color="red" @click="openRejectDialog(bursary.id)">Reject</v-btn>
                </v-col>
          
             
@@ -388,7 +388,41 @@
 
           </v-card>
           
-     
+       <v-dialog v-model="dialog" width="500">
+         <v-card class="pa-4">
+            <v-card-title class="d-flex justify-center align-center position-relative">
+               <span class="font-weight-bold">Approve Application</span>
+               <span>
+                  <v-icon size="medium"  class="position-absolute right-0 mr-1 mt-n2 cursor-pointer" @click="dialog = false">mdi-close</v-icon>
+               </span>
+            </v-card-title>
+            <v-card-text class="text-center">
+               <p>Are you sure you want to approve this application?</p>
+            </v-card-text>
+            <v-card-actions>
+               <v-btn color="primary" variant="outlined" block prepend-icon="mdi-check"
+               @click="approve_or_reject(selected_bursary_id,'Approved')">Approve</v-btn>
+            </v-card-actions>
+            </v-card>
+       </v-dialog>
+       <v-dialog v-model="rejectDialog" width="500">
+         <v-card class="pa-4">
+            <v-card-title class="d-flex justify-center align-center position-relative">
+               <span class="font-weight-bold">Reject Application</span>
+               <span>
+                  <v-icon size="medium"  class="position-absolute right-0 mr-1 mt-n2 cursor-pointer" @click="rejectDialog = false">mdi-close</v-icon>
+               </span>
+            </v-card-title>
+            <v-card-text class="text-center">
+               <p>Are you sure you want to reject this application?</p>
+               <v-textarea v-model="rejection_reason" label="Reason for rejection" rows="3" class="mt-4" variant="outlined" row-height="20" autogrow></v-textarea>
+            </v-card-text>
+            <v-card-actions>
+               <v-btn color="red" variant="outlined" block prepend-icon="mdi-close"
+               @click="approve_or_reject(selected_bursary_id,'Rejected')">Reject</v-btn>
+            </v-card-actions>
+            </v-card>
+       </v-dialog>
     </v-container>
     </template>
     <script setup>
@@ -397,11 +431,20 @@
       import { useRoute } from 'vue-router';
       
       const route = useRoute()
+      const dialog = ref(false)
+      const rejectDialog = ref(false)
       const student_general = ref({})
-      const student_education =ref({})
-      const student_family = ref({})
-      const student_document = ref({})
-   
+      function openApproveDialog(bursaryId){
+         selected_bursary_id.value = bursaryId
+         dialog.value = true
+         
+      }
+      function openRejectDialog(bursaryId){
+         selected_bursary_id.value = bursaryId
+         rejectDialog.value = true
+
+      }
+      const selected_bursary_id = ref(null)
     function approve_or_reject(bursaryId,new_status){
       axiosInst.patch(`applications/change_application_status/${bursaryId}/`,{
          'status':new_status
@@ -410,6 +453,8 @@
          const bursary = student_general.value.bursary_applications.find(b => b.id === bursaryId)
          if(bursary){
             bursary.status_choices = new_status
+            dialog.value = false
+            rejectDialog.value = false
          }
         }).catch(err => {
          console.error("Failed to change status", err)
