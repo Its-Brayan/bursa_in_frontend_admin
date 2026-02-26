@@ -362,21 +362,43 @@
                      </v-card>
                   </v-col>
                     <v-col>
-                     <v-card>
+                     <v-card v-if="student_general.document_uploads?.death_certificate_father">
                         <v-card-title>
-                        <v-card-title>Approval Letter</v-card-title>
+                        <v-card-title>Death Certificate(Father)</v-card-title>
                         </v-card-title>
                         <v-card-text class="pa-4">
-                           <v-img height="120" cover :src="student_general.document_uploads?.approval_letter"></v-img>
+                           <v-img height="120" cover :src="student_general.document_uploads?.death_certificate_father"></v-img>
                         </v-card-text>
                          <v-card-action>
                            <v-row class="d-flex" justify="space-around">
                               <v-col>
-                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.approval_letter">View</v-btn>
+                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.death_certificate_father">View</v-btn>
                               </v-col>
                                <v-col>
-                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.approval_letter" download>
-                                 <!-- <a :href="student_general.document_uploads?.approval_letter" download></a> -->
+                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.death_certificate_father" download>
+                                 <!-- <a :href="student_general.document_uploads?.death_certificate_father" download></a> -->
+                                 Download</v-btn>
+                              </v-col>
+                           </v-row>
+                        </v-card-action>
+                     </v-card>
+                  </v-col>
+                  <v-col>
+                     <v-card v-if="student_general.document_uploads?.death_certificate_mother">
+                        <v-card-title>
+                        <v-card-title>Death Certificate(Mother)</v-card-title>
+                        </v-card-title>
+                        <v-card-text class="pa-4">
+                           <v-img height="120" cover :src="student_general.document_uploads?.death_certificate_mother"></v-img>
+                        </v-card-text>
+                         <v-card-action>
+                           <v-row class="d-flex" justify="space-around">
+                              <v-col>
+                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.death_certificate_mother">View</v-btn>
+                              </v-col>
+                               <v-col>
+                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.death_certificate_mother" download>
+                                 <!-- <a :href="student_general.document_uploads?.death_certificate_mother" download></a> -->
                                  Download</v-btn>
                               </v-col>
                            </v-row>
