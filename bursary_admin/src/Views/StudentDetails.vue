@@ -60,7 +60,18 @@
             <v-card-text>
                 <v-row dense justify="space-around">
                     <v-col cols="2">
-                        <v-img :src="student_general.document_uploads?.id_document" height="110" class="rounded" cover></v-img>
+                        <v-img :src="student_general.document_uploads?.id_document" height="110" class="rounded cursor-pointer" cover :href="student_general.document_uploads?.id_document" @click="idDialog = true"></v-img>
+                        <v-btn variant="outlined" size="small" color="primary" class="mt-2" block @click="force_download(student_general.document_uploads?.id_document)">Download</v-btn>
+                        <v-dialog v-model="idDialog" width="500" height="400">
+                           <v-card>
+                              <v-toolbar flat density="compact">
+                                 <v-spacer></v-spacer>
+                                 <v-btn icon="mdi-close" @click="idDialog = false"></v-btn>
+               
+                              </v-toolbar>
+                               <v-img :src="student_general.document_uploads?.id_document" height="400" cover></v-img>
+                           </v-card>
+                        </v-dialog>
                     </v-col>
                     <v-col cols="8">
                       <v-row dense class="font-weight-bold">
@@ -118,10 +129,17 @@
                 <v-row dense justify="space-around">
                     <v-col cols="2">
                     
-                        <v-img :src="student_general.document_uploads?.school_id"height="110" class="rounded" cover></v-img>
-                       
+                        <v-img :src="student_general.document_uploads?.school_id"height="110" class="rounded cursor-pointer" cover @click="SchId = true"></v-img>
+                        <v-btn variant="outlined" size="small" color="primary" class="mt-2" block @click="force_download(student_general.document_uploads?.school_id)">Download</v-btn>
                     
                     </v-col>
+                    <v-dialog v-model="SchId" width="500" height="400">
+                       <v-toolbar flat density="compact">
+                          <v-spacer></v-spacer>
+                          <v-btn icon="mdi-close" @click="SchId = false"></v-btn>
+                       </v-toolbar>
+                        <v-img :src="student_general.document_uploads?.school_id" cover></v-img>
+                    </v-dialog>
                   
                     <v-col cols="8">
                       <v-row dense class="font-weight-bold">
@@ -233,7 +251,7 @@
                            <p>Number of Siblings</p>
                         </v-col>
                         <v-col>
-                           <p>Numbero fo siblings working</p>
+                           <p>Number of siblings working</p>
                         </v-col>
                         <v-col>
                            <p>Number of siblings in business</p>
@@ -302,110 +320,132 @@
             <v-card-text>
                <v-row>
                   <v-col>
-                     <v-card>
+                     <v-card class="pa-3">
                         <v-card-title>
                         <v-card-title>Transcript</v-card-title>
                         </v-card-title>
                         <v-card-text class="pa-4">
-                           <v-img height="120" cover :src="student_general.document_uploads?.student_transcript"></v-img>
+                           <v-img height="120" cover :src="student_general.document_uploads?.student_transcript" class="cursor-pointer" @click="transcriptDialog = true"></v-img>
                         </v-card-text>
                         <v-card-action>
-                           <v-row class="d-flex" justify="space-around">
-                              <v-col>
-                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.student_transcript">View</v-btn>
-                              </v-col>
-                               <v-col>
-                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize"  download>Download</v-btn>
-                              </v-col>
-                           </v-row>
+                        
+                              <v-btn block variant="outlined" color="primary" density="compact"  class="text-capitalize"  @click="force_download(student_general.document_uploads?.student_transcript)">Download</v-btn>
+                            
                         </v-card-action>
                      </v-card>
+                     <v-dialog v-model="transcriptDialog" width="500" height="500">
+                        <v-card>
+                           <v-toolbar flat density="compact">
+                              <v-spacer></v-spacer>
+                              <v-btn icon="mdi-close" @click="transcriptDialog = false"></v-btn>
+
+                           </v-toolbar>
+                           <v-img :src="student_general.document_uploads?.student_transcript"></v-img>
+                        </v-card>
+                     </v-dialog>
                   </v-col>
                     <v-col>
-                     <v-card>
+                     <v-card class="pa-3">
                         <v-card-title>
                         <v-card-title>Admission Letter</v-card-title>
                         </v-card-title>
                         <v-card-text class="pa-4">
-                           <v-img height="120" cover :src="student_general.document_uploads?.admission_letter"></v-img>
+                           <v-img height="120" cover :src="student_general.document_uploads?.admission_letter" @click="admissionLetterDialog = true" class="cursor-pointer"></v-img>
                         </v-card-text>
                          <v-card-action>
-                           <v-row class="d-flex" justify="space-around">
-                              <v-col>
-                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.admission_letter">View</v-btn>
-                              </v-col>
-                               <v-col>
-                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize"  download>Download</v-btn>
-                              </v-col>
-                           </v-row>
+                        
+                            
+                              <v-btn block variant="outlined" color="primary" density="compact"  class="text-capitalize"  @click="force_download(student_general.document_uploads?.admission_letter)">Download</v-btn>
+                         
                         </v-card-action>
                      </v-card>
+                     <v-dialog v-model="admissionLetterDialog" width="500" height="500">
+                        <v-card>
+                           <v-toolbar flat density="compact">
+                              <v-spacer></v-spacer>
+                              <v-btn icon="mdi-close" @click="admissionLetterDialog = false"></v-btn>
+                           </v-toolbar>
+                           <v-img :src="student_general.document_uploads?.admission_letter"></v-img>
+                        </v-card>
+                     </v-dialog>
                   </v-col>
                     <v-col>
-                     <v-card>
+                     <v-card class="pa-3">
                         <v-card-title>
                         <v-card-title>Fee Structure</v-card-title>
                         </v-card-title>
                         <v-card-text class="pa-4">
-                           <v-img height="120" cover :src="student_general.document_uploads?.fee_structure"></v-img>
+                           <v-img height="120" cover :src="student_general.document_uploads?.fee_structure" @click="feeStructureDialog = true" class="cursor-pointer"></v-img>
                         </v-card-text>
                          <v-card-action>
-                           <v-row class="d-flex" justify="space-around">
-                              <v-col>
-                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.fee_structure">View</v-btn>
-                              </v-col>
-                               <v-col>
-                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize"  download>Download</v-btn>
-                              </v-col>
-                           </v-row>
+                          
+                              <v-btn block variant="outlined" color="primary" density="compact"  class="text-capitalize"  @click="force_download(student_general.document_uploads?.fee_structure)">Download</v-btn>
+                            
                         </v-card-action>
                      </v-card>
+                     <v-dialog v-model="feeStructureDialog" width="500" height="500">
+                        <v-card>
+                           <v-toolbar flat density="compact">
+                              <v-spacer></v-spacer>
+                              <v-btn icon="mdi-close" @click="feeStructureDialog = false"></v-btn>
+                           </v-toolbar>
+                           <v-img :src="student_general.document_uploads?.fee_structure"></v-img>
+                        </v-card>
+                     </v-dialog>
                   </v-col>
                     <v-col>
-                     <v-card v-if="student_general.document_uploads?.death_certificate_father">
-                        <v-card-title>
-                        <v-card-title>Death Certificate(Father)</v-card-title>
-                        </v-card-title>
-                        <v-card-text class="pa-4">
-                           <v-img height="120" cover :src="student_general.document_uploads?.death_certificate_father"></v-img>
-                        </v-card-text>
-                         <v-card-action>
-                           <v-row class="d-flex" justify="space-around">
-                              <v-col>
-                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.death_certificate_father">View</v-btn>
-                              </v-col>
-                               <v-col>
-                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.death_certificate_father" download>
-                                 <!-- <a :href="student_general.document_uploads?.death_certificate_father" download></a> -->
-                                 Download</v-btn>
-                              </v-col>
-                           </v-row>
-                        </v-card-action>
-                     </v-card>
-                  </v-col>
-                  <v-col>
-                     <v-card v-if="student_general.document_uploads?.death_certificate_mother">
+                     <v-card v-if="student_general.document_uploads?.death_certificate_mother" class="pa-3">
                         <v-card-title>
                         <v-card-title>Death Certificate(Mother)</v-card-title>
                         </v-card-title>
                         <v-card-text class="pa-4">
-                           <v-img height="120" cover :src="student_general.document_uploads?.death_certificate_mother"></v-img>
+                           <v-img height="120" cover :src="student_general.document_uploads?.death_certificate_mother" @click="deathCertDialogMother = true" class="cursor-pointer"></v-img>
                         </v-card-text>
                          <v-card-action>
-                           <v-row class="d-flex" justify="space-around">
-                              <v-col>
-                              <v-btn variant="outlined" color="orange" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.death_certificate_mother">View</v-btn>
-                              </v-col>
-                               <v-col>
-                              <v-btn variant="outlined" color="primary" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.death_certificate_mother" download>
-                                 <!-- <a :href="student_general.document_uploads?.death_certificate_mother" download></a> -->
+                         
+                              <v-btn block variant="outlined" color="primary" density="compact"  class="text-capitalize"  @click="force_download(student_general.document_uploads?.death_certificate_mother)">
+                                 <!-- <a :href="student_general.document_uploads?.death_certificate_father" download></a> -->
                                  Download</v-btn>
-                              </v-col>
-                           </v-row>
+                          
                         </v-card-action>
                      </v-card>
+                     <v-dialog v-model="deathCertDialogMother" width="500" height="500">
+                        <v-card>
+                           <v-toolbar flat density="compact">
+                              <v-spacer></v-spacer>
+                              <v-btn icon="mdi-close" @click="deathCertDialogMother = false"></v-btn>
+                           </v-toolbar>
+                           <v-img :src="student_general.document_uploads?.death_certificate_mother"></v-img>
+                        </v-card>
+                     </v-dialog>
                   </v-col>
-               </v-row>
+                  </v-row>
+               
+                     <v-card v-if="student_general.document_uploads?.death_certificate_father" class="mt-4 pa-3" width="325">
+                        <v-card-title>
+                        <v-card-title value="Death Certificate Father">Death Certificate(father)</v-card-title>
+                        </v-card-title>
+                        <v-card-text class="pa-4">
+                           <v-img height="120" cover :src="student_general.document_uploads?.death_certificate_father" @click="deathCertDialogFather = true" class="cursor-pointer"></v-img>
+                        </v-card-text>
+                         <v-card-action>
+                          
+                              <v-btn block variant="outlined" color="primary" density="compact"  class="text-capitalize" :href="student_general.document_uploads?.death_certificate_father" download>
+                                 <!-- <a :href="student_general.document_uploads?.death_certificate_father" download></a> -->
+                                 Download</v-btn>
+                         
+                        </v-card-action>
+                     </v-card>
+                     <v-dialog v-model="deathCertDialogFather" width="500" height="500">
+                        <v-card>
+                           <v-toolbar flat density="compact">
+                              <v-spacer></v-spacer>
+                              <v-btn icon="mdi-close" @click="deathCertDialogFather = false"></v-btn>
+                           </v-toolbar>
+                           <v-img :src="student_general.document_uploads?.death_certificate_father"></v-img>
+                        </v-card>
+                     </v-dialog>
+             
             </v-card-text>
 
           </v-card>
@@ -453,8 +493,15 @@
       import { useRoute } from 'vue-router';
       
       const route = useRoute()
+      const idDialog = ref(false)
+      const SchId = ref(false)
+      const transcriptDialog = ref(false)
+      const admissionLetterDialog = ref(false)
+      const feeStructureDialog = ref(false)
       const dialog = ref(false)
       const rejectDialog = ref(false)
+      const deathCertDialogFather = ref(false)
+      const deathCertDialogMother = ref(false)
       const student_general = ref({})
       function openApproveDialog(bursaryId){
          selected_bursary_id.value = bursaryId
@@ -466,6 +513,23 @@
          rejectDialog.value = true
 
       }
+      function force_download(url){
+         if (!url) return
+         fetch(url)
+           .then(response => response.blob())
+           .then(blob => {
+             const blobUrl = window.URL.createObjectURL(blob)
+             const link = document.createElement('a')
+             link.href = blobUrl
+             link.download = url.split('/').pop() || 'download'
+             document.body.appendChild(link)
+             link.click()
+             document.body.removeChild(link)
+             window.URL.revokeObjectURL(blobUrl)
+           })
+           .catch(err => console.error('Download failed:', err))
+      }
+      
       const selected_bursary_id = ref(null)
     function approve_or_reject(bursaryId,new_status){
       axiosInst.patch(`applications/change_application_status/${bursaryId}/`,{
