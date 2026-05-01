@@ -463,7 +463,7 @@
             </v-card-text>
             <v-card-actions>
                <v-btn color="primary" variant="outlined" block prepend-icon="mdi-check"
-               @click="approve_or_reject(selected_bursary_id,'Approved')">Approve</v-btn>
+               @click="approve_or_reject(selected_bursary_id,'Approved', 'Your bursary has been approved')">Approve</v-btn>
             </v-card-actions>
             </v-card>
        </v-dialog>
@@ -481,16 +481,19 @@
             </v-card-text>
             <v-card-actions>
                <v-btn color="red" variant="outlined" block prepend-icon="mdi-close"
-               @click="approve_or_reject(selected_bursary_id,'Rejected')">Reject</v-btn>
+               @click="handleReject">Reject</v-btn>
             </v-card-actions>
             </v-card>
        </v-dialog>
     </v-container>
+    
     </template>
     <script setup>
       import {ref,onMounted} from 'vue'
       import axiosInst from '@/Services/api';
       import { useRoute } from 'vue-router';
+      import { toast } from 'vue-sonner'
+      
       
       const route = useRoute()
       const idDialog = ref(false)
@@ -503,6 +506,7 @@
       const deathCertDialogFather = ref(false)
       const deathCertDialogMother = ref(false)
       const student_general = ref({})
+      const rejection_reason = ref('')
       function openApproveDialog(bursaryId){
          selected_bursary_id.value = bursaryId
          dialog.value = true
@@ -512,6 +516,13 @@
          selected_bursary_id.value = bursaryId
          rejectDialog.value = true
 
+      }
+      function handleReject(){
+         if(!rejection_reason.value.trim()){
+            toast.error('Please provide a reason for rejection.')
+            return
+         }
+         approve_or_reject(selected_bursary_id.value,'Rejected', rejection_reason.value)
       }
       function force_download(url){
          if (!url) return
@@ -531,9 +542,10 @@
       }
       
       const selected_bursary_id = ref(null)
-    function approve_or_reject(bursaryId,new_status){
+    function approve_or_reject(bursaryId,new_status,admin_message){
       axiosInst.patch(`applications/change_application_status/${bursaryId}/`,{
-         'status':new_status
+         'status':new_status,
+         'admin_message':admin_message || ''
         }).then(response =>{
          console.log("Status changed succcessfully",response.data)
          const bursary = student_general.value.bursary_applications.find(b => b.id === bursaryId)
@@ -541,6 +553,7 @@
             bursary.status_choices = new_status
             dialog.value = false
             rejectDialog.value = false
+            rejection_reason.value = '' // Clear rejection reason after reject
          }
         }).catch(err => {
          console.error("Failed to change status", err)
