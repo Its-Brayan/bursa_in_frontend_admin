@@ -1,6 +1,6 @@
 import axios from 'axios';
 const axiosInst = axios.create({
-    baseURL : 'http://0.0.0.0:8000/api/v1/',
+    baseURL : 'https://bursa-in-backend.onrender.com/api/v1/',
     headers:{
         'Content-Type':'application/json',
 
@@ -27,7 +27,7 @@ axiosInst.interceptors.request.use(
             const resfreshToken = localStorage.getItem('refresh')
             if(resfreshToken){
                 try{
-                    response = await axiosInst.post(`http://0.0.0.0:8000/api/v1/users/login/refresh/`,{
+                    response = await axiosInst.post(`https://bursa-in-backend.onrender.com/api/v1/users/login/refresh/`,{
                         refresh:resfreshToken
                     })
                    const newAccessToken = response.data.access

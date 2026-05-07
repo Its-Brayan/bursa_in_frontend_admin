@@ -46,17 +46,32 @@
                     required>
                     </v-text-field>
                     <v-select
-                    :items="['Degree','Diploma','Certificate']"
+                    :items="['Undergraduate','Postgraduate','Diploma','Certificate']"
                     label = "Level of Study"
                     variant = "outlined"
                     v-model="form.level_of_study"
                     density = "compact"
                     required></v-select>
-                    <!-- <v-text-field
-                    label="Required Age"
-                    variant = "outlined"
-                    density = "compact"
-                    required></v-text-field> -->
+                     <v-select
+                         label="County"
+                         variant = "outlined"
+                        :items="counties"
+                        item-title="name"
+                        item-value="name"
+                        v-model="form.county"
+                        return-object
+                        @update:modelValue="handlecountychange">
+                     </v-select>
+                     <v-select
+                        label="Constituency"
+                        :items="constituencies"
+                        variant = "outlined"
+                        item-title="name"
+                        item-value="name"
+                        v-model="form.constituency"
+                        return-object
+                        :disabled="!form.county"
+                         />
                       <v-text-field
                       label="Application Deadline"
                       variant="outlined"
@@ -100,13 +115,49 @@
         </v-container>
 </template>
 <script setup>
-  import { ref } from 'vue'
+  import { ref,onMounted } from 'vue'
   import axiosInst from '@/Services/api'
 
  const dialog = ref(false)
  const isEditing = ref(false)
  const bursaryId = ref(null)
+const counties = ref([])
+const constituencies = ref([])
 
+// 🔥 Transform function
+
+const transformData = (data) => {
+  if (!data || typeof data !== 'object') {
+    console.warn('Invalid data passed to transformData:', data)
+    return []
+  }
+
+  return Object.keys(data).map(countyName => ({
+    name: countyName,
+    constituencies: Object.keys(data[countyName] || {}).map(constName => ({
+      name: constName,
+      wards: data[countyName][constName] || []
+    }))
+  }))
+}
+ const fetchareas = async () => {
+    try{
+        const res = await fetch('https://kenyaareadata.vercel.app/api/areas?apiKey=keyPub1569gsvndc123kg9sjhg')
+        const data = await res.json()
+        counties.value = transformData(data)
+    }catch(error){
+        console.error('Failed to fetch areas',error)
+    }
+ }
+const handlecountychange = () => {
+  if (form.value.county) {
+    constituencies.value = form.value.county.constituencies || []
+    form.value.constituency = null
+  } else {
+    constituencies.value = []
+    form.value.constituency = null
+  }
+}
  function openDialog(item){
     dialog.value = true
     if(item){
@@ -116,6 +167,8 @@
             title:item.title,
             amount:item.amount,
             level_of_study:item.level_of_study,
+            county:item.county,
+            constituency:item.constituency,
             application_deadline:item.application_deadline,
         }
     }
@@ -125,6 +178,8 @@
             title:'',
             amount:'',
             level_of_study:'',
+            county:'',
+            constituency:'',
             application_deadline:''
         }
     }
@@ -157,6 +212,7 @@
     serverItems.value = response.data.results
     totalItems.value = response.data.count
     loading.value = false
+    dialog.value = false
    }
     
    ).catch(error =>{
@@ -168,12 +224,16 @@
     title:'',
     amount:'',
     level_of_study:'',
+    county:'',
+    constituency:'',
     application_deadline:'',
 
   })
   async function createbursary(){
     const formdata = {
-        ...form.value
+        ...form.value,
+        county: form.value.county?.name,
+        constituency: form.value.constituency?.name
     }
     if(!isEditing.value){
 await axiosInst.post('programs/createbursary/',formdata)
@@ -207,4 +267,9 @@ await axiosInst.post('programs/createbursary/',formdata)
         console.error("Error deleting bursary",error)
     })
   }
+  onMounted(()=>{
+    fetchareas()
+  }
+
+  )
 </script>
