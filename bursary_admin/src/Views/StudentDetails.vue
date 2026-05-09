@@ -394,6 +394,30 @@
                      </v-dialog>
                   </v-col>
                     <v-col>
+                     <v-card class="pa-3">
+                        <v-card-title>
+                        <v-card-title>Voters Card</v-card-title>
+                        </v-card-title>
+                        <v-card-text class="pa-4">
+                           <v-img height="120" cover :src="student_general.document_uploads?.voters_card" @click="votersCardDialog = true" class="cursor-pointer"></v-img>
+                        </v-card-text>
+                         <v-card-action>
+                          
+                              <v-btn block variant="outlined" color="primary" density="compact"  class="text-capitalize"  @click="force_download(student_general.document_uploads?.voters_card)">Download</v-btn>
+                            
+                        </v-card-action>
+                     </v-card>
+                     <v-dialog v-model="votersCardDialog" width="500" height="500">
+                        <v-card>
+                           <v-toolbar flat density="compact">
+                              <v-spacer></v-spacer>
+                              <v-btn icon="mdi-close" @click="votersCardDialogDialog = false"></v-btn>
+                           </v-toolbar>
+                           <v-img :src="student_general.document_uploads?.voters_card"></v-img>
+                        </v-card>
+                     </v-dialog>
+                  </v-col>
+                    <v-col>
                      <v-card v-if="student_general.document_uploads?.death_certificate_mother" class="pa-3">
                         <v-card-title>
                         <v-card-title>Death Certificate(Mother)</v-card-title>
@@ -501,6 +525,7 @@
       const transcriptDialog = ref(false)
       const admissionLetterDialog = ref(false)
       const feeStructureDialog = ref(false)
+      const votersCardDialog = ref(false)
       const dialog = ref(false)
       const rejectDialog = ref(false)
       const deathCertDialogFather = ref(false)
