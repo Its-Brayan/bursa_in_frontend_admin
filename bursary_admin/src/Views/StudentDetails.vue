@@ -411,7 +411,7 @@
                         <v-card>
                            <v-toolbar flat density="compact">
                               <v-spacer></v-spacer>
-                              <v-btn icon="mdi-close" @click="votersCardDialogDialog = false"></v-btn>
+                              <v-btn icon="mdi-close" @click="votersCardDialog = false"></v-btn>
                            </v-toolbar>
                            <v-img :src="student_general.document_uploads?.voters_card"></v-img>
                         </v-card>
