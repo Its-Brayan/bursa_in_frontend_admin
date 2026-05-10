@@ -182,7 +182,6 @@ const handlecountychange = () => {
    
     { title: 'Title', key: 'title', align: 'start' },
     { title: 'Amount', key: 'amount', align: 'end',color:'primary' },
-    { title: 'Level Of Study', key: 'level_of_study', align: 'end' },
     { title: 'Application Deadline', key: 'application_deadline', align: 'end' },
     { title: 'Action', key: 'actions', align: 'end' },
   ])
