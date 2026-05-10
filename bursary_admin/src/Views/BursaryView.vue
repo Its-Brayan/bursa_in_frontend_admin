@@ -44,14 +44,7 @@
                     v-model = "form.amount"
                     density="compact"
                     required>
-                    </v-text-field>
-                    <v-select
-                    :items="['Undergraduate','Postgraduate','Diploma','Certificate']"
-                    label = "Level of Study"
-                    variant = "outlined"
-                    v-model="form.level_of_study"
-                    density = "compact"
-                    required></v-select>
+                    </v-text-field>               
                      <v-select
                          label="County"
                          variant = "outlined"
@@ -166,7 +159,6 @@ const handlecountychange = () => {
         form.value ={
             title:item.title,
             amount:item.amount,
-            level_of_study:item.level_of_study,
             county:item.county,
             constituency:item.constituency,
             application_deadline:item.application_deadline,
@@ -177,7 +169,6 @@ const handlecountychange = () => {
         form.value = {
             title:'',
             amount:'',
-            level_of_study:'',
             county:'',
             constituency:'',
             application_deadline:''
@@ -223,7 +214,6 @@ const handlecountychange = () => {
   let form = ref({
     title:'',
     amount:'',
-    level_of_study:'',
     county:'',
     constituency:'',
     application_deadline:'',
