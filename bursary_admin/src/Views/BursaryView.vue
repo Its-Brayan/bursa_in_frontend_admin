@@ -127,12 +127,11 @@ const transformData = (data) => {
 
   return Object.keys(data).map(countyName => ({
     name: countyName.name,
-    constituencies: Object.keys(data[countyName] || {}).map(constName => ({
-      name: constName,
-      wards: data[countyName][constName] || []
-    }))
+    constituencies: []
+
   }))
 }
+
  const fetchareas = async () => {
     try{
         const res = await fetch("https://kenyaareadata.vercel.app/api/counties?apiKey=keyPub1569gsvndc123kg9sjhg")
