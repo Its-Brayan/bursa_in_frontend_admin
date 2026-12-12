@@ -126,7 +126,7 @@ const transformData = (data) => {
   }
 
   return Object.keys(data).map(countyName => ({
-    name: countyName,
+    name: countyName.name,
     constituencies: Object.keys(data[countyName] || {}).map(constName => ({
       name: constName,
       wards: data[countyName][constName] || []
@@ -136,7 +136,7 @@ const transformData = (data) => {
  const fetchareas = async () => {
     try{
         const res = await fetch("https://kenyaareadata.vercel.app/api/counties?apiKey=keyPub1569gsvndc123kg9sjhg")
-        const data = await res.json('data')
+        const data = await res.json()
         counties.value = transformData(data)
     }catch(error){
         console.error('Failed to fetch areas',error)
