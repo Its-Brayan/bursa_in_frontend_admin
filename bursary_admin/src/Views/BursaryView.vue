@@ -135,7 +135,7 @@ const transformData = (data) => {
 }
  const fetchareas = async () => {
     try{
-        const res = await fetch('https://kenyaareadata.vercel.app/api/areas?apiKey=keyPub1569gsvndc123kg9sjhg')
+        const res = await fetch('https://kenyaareadata.vercel.app/api/counties?apiKey=keyPub1569gsvndc123kg9sjhg')
         const data = await res.json()
         counties.value = transformData(data)
     }catch(error){
