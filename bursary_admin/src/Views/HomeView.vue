@@ -1,6 +1,6 @@
 <template>
     <v-container class = bg-grey-lighten-4>
-          <p class="text-h6 pa-2 font-weight-bold">Good Morning, Brayan</p>
+          <p class="text-h6 pa-2 font-weight-bold">Good Afternoon, Brayan</p>
           <v-row class = "pa-2" justify="space-around" >
             <v-card class="pa-3" >
               <v-row>

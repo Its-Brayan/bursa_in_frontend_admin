@@ -20,7 +20,7 @@ axiosInst.interceptors.request.use(
         return Promise.reject(error)
     }
 )
-axiosInst.interceptors.request.use(
+axiosInst.interceptors.response.use(
     (response) => response,
     async(error)=>{
         if(error.response?.status===401){

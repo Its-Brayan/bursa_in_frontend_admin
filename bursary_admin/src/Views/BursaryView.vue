@@ -138,7 +138,7 @@ const wards = ref([])
     try{
         const res = await fetch("https://kenyaareadata.vercel.app/api/counties?apiKey=keyPub1569gsvndc123kg9sjhg")
         const data = await res.json()
-        counties.value = data
+        counties.value = data.data
     }catch(error){
         console.error('Failed to fetch areas',error)
     }
@@ -146,7 +146,7 @@ const wards = ref([])
 
 const handlecountychange = async () => {
   if (form.value.county) {
-    const res = await fetch(`https://kenyaareadata.vercel.app/api/constituencies?apiKey=keyPub1569gsvndc123kg9sjhg&county=${form.value.county}`)
+    const res = await fetch(`https://kenyaareadata.vercel.app/api/constituencies?apiKey=keyPub1569gsvndc123kg9sjhg&county=${form.value.county.name}`)
     const response = await res.json()
     constituencies.value = response.data
     form.value.constituency = null
@@ -161,7 +161,7 @@ const handconstituencychange = async () =>{
   try{
     if(form.value.constituency){
 
-  const res = await fetch(`https://kenyaareadata.vercel.app/api/wards?apiKey=keyPub1569gsvndc123kg9sjhg&county=${form.value.constituency}`)
+  const res = await fetch(`https://kenyaareadata.vercel.app/api/wards?apiKey=keyPub1569gsvndc123kg9sjhg&county=${encodeURIComponent(form.value.county.name)}&constituency=${encodeURIComponent(form.value.constituency.name)}`)
   const response = await res.json()
   wards.value = response.data
   }
